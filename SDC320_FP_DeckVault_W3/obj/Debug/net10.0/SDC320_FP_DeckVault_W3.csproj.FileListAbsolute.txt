@@ -1,0 +1,14 @@
+D:\School\SDC320\Final Project\Week 3\SDC320_FP_DeckVault_W3\bin\Debug\net10.0\SDC320_FP_DeckVault_W3.exe
+D:\School\SDC320\Final Project\Week 3\SDC320_FP_DeckVault_W3\bin\Debug\net10.0\SDC320_FP_DeckVault_W3.deps.json
+D:\School\SDC320\Final Project\Week 3\SDC320_FP_DeckVault_W3\bin\Debug\net10.0\SDC320_FP_DeckVault_W3.runtimeconfig.json
+D:\School\SDC320\Final Project\Week 3\SDC320_FP_DeckVault_W3\bin\Debug\net10.0\SDC320_FP_DeckVault_W3.dll
+D:\School\SDC320\Final Project\Week 3\SDC320_FP_DeckVault_W3\bin\Debug\net10.0\SDC320_FP_DeckVault_W3.pdb
+D:\School\SDC320\Final Project\Week 3\SDC320_FP_DeckVault_W3\obj\Debug\net10.0\SDC320_FP_DeckVault_W3.GeneratedMSBuildEditorConfig.editorconfig
+D:\School\SDC320\Final Project\Week 3\SDC320_FP_DeckVault_W3\obj\Debug\net10.0\SDC320_FP_DeckVault_W3.AssemblyInfoInputs.cache
+D:\School\SDC320\Final Project\Week 3\SDC320_FP_DeckVault_W3\obj\Debug\net10.0\SDC320_FP_DeckVault_W3.AssemblyInfo.cs
+D:\School\SDC320\Final Project\Week 3\SDC320_FP_DeckVault_W3\obj\Debug\net10.0\SDC320_FP_DeckVault_W3.csproj.CoreCompileInputs.cache
+D:\School\SDC320\Final Project\Week 3\SDC320_FP_DeckVault_W3\obj\Debug\net10.0\SDC320_FP_DeckVault_W3.dll
+D:\School\SDC320\Final Project\Week 3\SDC320_FP_DeckVault_W3\obj\Debug\net10.0\refint\SDC320_FP_DeckVault_W3.dll
+D:\School\SDC320\Final Project\Week 3\SDC320_FP_DeckVault_W3\obj\Debug\net10.0\SDC320_FP_DeckVault_W3.pdb
+D:\School\SDC320\Final Project\Week 3\SDC320_FP_DeckVault_W3\obj\Debug\net10.0\SDC320_FP_DeckVault_W3.genruntimeconfig.cache
+D:\School\SDC320\Final Project\Week 3\SDC320_FP_DeckVault_W3\obj\Debug\net10.0\ref\SDC320_FP_DeckVault_W3.dll
