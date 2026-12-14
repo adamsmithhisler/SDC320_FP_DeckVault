@@ -1,342 +1,263 @@
+
 # DeckVault — MTG Collection Manager
 
-**Student:** Adam Smithhisler  
-**Course:** SDC320 — Advanced Object-Oriented Programming Using C#  
-**Institution:** ECPI University  
-**Project:** SDC320_FP_DeckVault  
-**Current Assignment:** Week 4 — Database Implementation  
-**Development Language:** C#  
-**Framework:** .NET 10  
+**Developer:** Adam Smithhisler
+**Version:** 1.0
+**Language:** C#
+**Framework:** .NET 10
 **Database:** SQLite
 
 ## Project Overview
 
-DeckVault is a C# console application designed to manage a physical Magic: The Gathering card collection and track which cards are assigned to individual decks.
+DeckVault is a collection management application designed
+for Magic: The Gathering players who maintain physical card
+collections and multiple decks.
 
-The application distinguishes between different printings of the same card using set codes and collector numbers. It tracks owned, assigned, and available quantities to prevent users from assigning more physical copies than they own.
+Managing multiple decks can make it difficult to determine
+which physical cards are owned, assigned to existing decks,
+or available for new deck construction.
 
-DeckVault began as an object-oriented application using in-memory collections. During Week 4, SQLite database support was introduced to provide persistent storage for cards, individual printings, inventory quantities, decks, and assignments.
+DeckVault addresses this problem by connecting physical card
+inventory with deck assignments through a centralized,
+persistent database.
 
-The goal is to create a practical collection-management application while demonstrating object-oriented programming, data validation, relational database design, and CRUD operations.
+## Application Features
 
-## Week 3 — Class Implementation
+- Create and manage card inventory.
+- Track individual card printings.
+- Search by card name, set code, or collector number.
+- Update physical inventory quantities.
+- Create, update, and delete decks.
+- Assign and unassign physical cards.
+- Calculate owned, assigned, and available quantities.
+- Prevent duplicate printing records.
+- Prevent inventory over-allocation.
+- Generate collection and deck reports.
+- Save collection information using SQLite.
 
-Week 3 established the application's object-oriented structure and interactive console interface.
+## Technology
 
-Implemented functionality includes:
+- C#
+- .NET 10
+- SQLite
+- Microsoft.Data.Sqlite
+- Visual Studio Code
+- Git and GitHub
 
-- Adding, searching, updating, and removing card printings.
-- Tracking owned, assigned, and available quantities.
-- Creating, updating, viewing, and deleting decks.
-- Assigning and unassigning physical card copies.
-- Preventing duplicate card-printing records.
-- Preventing assignments that exceed available inventory.
-- Preventing owned quantities from being reduced below assigned quantities.
-- Protecting assigned card printings from deletion.
-- Releasing assigned copies when decks are deleted.
-- Generating collection and deck reports.
+## Application Architecture
 
-All major Week 3 features were manually tested through the console interface.
+DeckVault uses three primary application layers.
 
-The completed Week 3 implementation is preserved in the `SDC320_FP_DeckVault_W3` directory and the `W3` GitHub release.
+| Layer | Component |
+|---|---|
+| Presentation | Program.cs |
+| Business Logic | InventoryService.cs |
+| Data Storage | SqliteRepository.cs |
 
-## Week 4 — Database Implementation
+Separating these responsibilities improves maintainability
+and provides a foundation for future development.
 
-Week 4 extends the application by introducing SQLite database storage.
+## Object-Oriented Programming
 
-The database implementation includes:
-
-- SQLite integration through `Microsoft.Data.Sqlite`.
-- Automatic creation of the local database.
-- Five relational database tables.
-- Foreign-key relationships between related records.
-- Persistent storage of physical card inventory.
-- Persistent storage of deck information and card assignments.
-- Loading previously saved records when the application starts.
-- Saving successful inventory and deck changes.
-- Parameterized SQL statements.
-- Database transactions to maintain consistency.
-- Preserving existing card, printing, and deck identifiers.
-
-### Persistent Storage
-
-The Week 3 application stored information in memory, meaning all changes were lost when the application closed.
-
-The Week 4 implementation uses a local SQLite database named:
-
-`DeckVault.db`
-
-When DeckVault starts, the application opens the database, creates any missing tables, and reconstructs the saved collection and deck information.
-
-Changes to cards, inventory quantities, decks, and assignments are saved through the repository layer.
-
-This allows users to close and reopen the application without intentionally discarding their collection information.
-
-The implementation is designed for persistence; end-to-end verification is part of the Week 4 testing process.
-
-## Object-Oriented Programming Concepts
-
-**Abstraction:** The abstract `CardEntry` class defines shared properties and behavior for collection entries and deck assignments.
-
-**Inheritance:** `CollectionEntry` and `DeckAssignment` inherit from `CardEntry`.
-
-**Polymorphism:** Derived classes provide different implementations of `Describe()`. The `IReportable` interface also enables different reporting implementations.
-
-**Composition:** The `Deck` class contains a collection of `DeckAssignment` objects, while `CardPrinting` references a `Card`.
-
-**Encapsulation:** Private and protected setters restrict direct modification of important application data.
-
-**Constructors:** Classes use constructors to initialize objects and validate required information.
-
-**Separation of Responsibilities:** `Program.cs` manages user interaction, `InventoryService.cs` handles application rules, and `SqliteRepository.cs` manages database operations.
+| Concept | Implementation |
+|---|---|
+| Abstraction | Abstract CardEntry class |
+| Inheritance | CollectionEntry and DeckAssignment |
+| Composition | Deck contains DeckAssignment objects |
+| Polymorphism | Overridden Describe methods and IReportable |
+| Interfaces | IReportable reporting contract |
+| Constructors | Initialization and validation of objects |
+| Encapsulation | Controlled access to object properties |
+| Access Specifiers | Public, private, protected, and internal |
 
 ## SQLite Database Design
 
-DeckVault uses five related SQLite tables.
+DeckVault uses five related database tables.
 
-| Table | Purpose |
+| Table | Responsibility |
 |---|---|
-| Cards | Stores unique card identities |
-| Printings | Stores individual card printings, set codes, and collector numbers |
-| Inventory | Tracks the number of physical copies owned |
-| Decks | Stores deck names, commanders, and formats |
-| DeckCards | Tracks physical card copies assigned to individual decks |
+| Cards | Unique card identities |
+| Printings | Individual card printings |
+| Inventory | Physical quantities owned |
+| Decks | Deck information |
+| DeckCards | Card assignments to decks |
 
-### Database Relationships
+Database relationships maintain consistency between card
+identities, printings, physical quantities, and deck
+assignments.
 
-- One card can have multiple printings.
-- Each printing has an associated inventory quantity.
-- One deck can contain multiple card printings.
-- One card printing can be assigned to multiple decks.
-- The `DeckCards` table connects decks and printings through a many-to-many relationship.
+Parameterized SQL statements are used when saving records.
+Database transactions ensure that related changes are
+committed together.
 
-Foreign-key constraints help maintain valid relationships between database records.
+## CRUD Operations
 
-Set codes and collector numbers are stored as text to preserve formatting and leading zeros.
+### Create
 
-### Inventory Calculations
+Add new cards, printings, decks, and card assignments.
 
-DeckVault calculates available inventory using:
+### Read
 
-**Available Copies = Owned Copies − Assigned Copies**
+Retrieve saved inventory, search card records, and display
+collection and deck reports.
 
-Assigned copies are calculated across all decks using a particular printing.
+### Update
 
-For example, if four copies of a printing are owned and three copies are assigned to decks, one copy remains available.
+Modify owned quantities, deck information, and assigned
+card quantities.
 
-The application rejects requests that would allocate more copies than are physically owned.
+### Delete
 
-## Database Operations
+Remove unused card printings, delete decks, and release
+physical card assignments.
 
-The SQLite repository supports the application's Create, Read, Update, and Delete operations.
+## Inventory Management
 
-**Create:** Save new card printings, inventory records, decks, and assignments.
+Available inventory is calculated using:
 
-**Read:** Retrieve saved cards, owned quantities, decks, and assignments when the application starts.
+Available Copies = Owned Copies - Assigned Copies
 
-**Update:** Save changes to owned quantities, deck information, and assigned quantities.
+For example, if three copies of a card are owned and two
+copies are assigned to a deck, only one copy remains
+available.
 
-**Delete:** Remove unused printings, deleted decks, and released card assignments.
+DeckVault prevents users from assigning more copies than
+are physically owned or reducing owned quantities below
+the number already assigned.
 
-The repository uses database transactions when saving the application's collection state. A transaction ensures that related database changes either complete together or are rolled back if an error occurs.
-
-## Project Files
-
-The repository contains separate folders for each completed development phase.
-
-```text
-SDC320_FP_DeckVault/
-│
-├── README.md
-│
-├── SDC320_FP_DeckVault_W3/
-│   └── Week 3 class implementation
-│
-└── SDC320_FP_DeckVault_W4/
-    ├── Program.cs
-    ├── card.cs
-    ├── cardprinting.cs
-    ├── cardentry.cs
-    ├── collectionentry.cs
-    ├── deckassignment.cs
-    ├── deck.cs
-    ├── inventoryservice.cs
-    ├── ireportable.cs
-    ├── SqliteRepository.cs
-    └── SDC320_FP_DeckVault_W4.csproj
-```
-
-### Source File Responsibilities
-
-| File | Purpose |
-|---|---|
-| Program.cs | Console menu, user interaction, application startup, and persistence calls |
-| card.cs | Individual card identities |
-| cardprinting.cs | Card printing details |
-| cardentry.cs | Abstract base class |
-| collectionentry.cs | Owned and available inventory |
-| deckassignment.cs | Physical card assignments |
-| deck.cs | Deck management and reporting |
-| inventoryservice.cs | Business logic, quantity validation, and restoring stored records |
-| ireportable.cs | Shared reporting interface |
-| SqliteRepository.cs | Database initialization, reading, saving, and transaction management |
-
-## Running the Application
+## Running DeckVault
 
 ### Requirements
 
-- Windows or another supported .NET environment.
-- .NET 10 SDK.
-- Visual Studio Code or a compatible C# development environment.
-- `Microsoft.Data.Sqlite` NuGet package.
+- .NET 10 SDK
+- Compatible C# development environment
 
-### Clone the Repository
+### Build and Run
 
-```powershell
-git clone https://github.com/adamsmithhisler/SDC320_FP_DeckVault.git
-```
+From the repository root:
 
-### Run the Week 4 Application
+    cd DeckVault
+    dotnet restore
+    dotnet build
+    dotnet run
 
-Open PowerShell in the cloned repository and enter:
+To initialize an empty database with demonstration data:
 
-```powershell
-cd SDC320_FP_DeckVault_W4
+    dotnet run -- --demo
 
-dotnet restore
-dotnet build
-dotnet run
-```
+The SQLite database is created automatically when the
+application starts.
 
-The application initializes its SQLite database and displays the interactive DeckVault menu.
+## User Interface
 
-### Launch With Demonstration Data
+    ========== DECKVAULT ==========
+    1. View Card Collection
+    2. Search for a Card
+    3. Add a Card or Printing
+    4. Update Inventory Quantity
+    5. Remove a Card Printing
+    6. View and Manage Decks
+    7. Assign Cards to a Deck
+    8. Unassign Cards from a Deck
+    9. Generate Inventory Report
+    10. Exit
 
-To populate an empty database with demonstration records:
+### Example User Input
 
-```powershell
-dotnet run -- --demo
-```
+To add a card printing, select option 3 and provide the
+following information:
 
-The demonstration includes two sample card printings and one Commander deck.
+    Card name: Sol Ring
+    Set code: CMM
+    Collector number: 0396
+    Copies owned: 3
 
-If saved cards or decks already exist, demonstration records are not added again.
+The application creates the printing and saves the
+inventory information to SQLite.
 
-### Run the Original Week 3 Version
+### Example Inventory Output
 
-```powershell
-cd SDC320_FP_DeckVault_W3
+| Card | Set | Owned | Assigned | Available |
+|---|---|---:|---:|---:|
+| Sample Card Alpha | TST | 3 | 2 | 1 |
+| Sample Card Beta | TST | 1 | 0 | 1 |
 
-dotnet build
-dotnet run -- --demo
-```
+## Development History
 
-The original Week 3 version remains an in-memory application and does not provide persistent storage.
+| Phase | Implementation |
+|---|---|
+| Proposal | Application concept and requirements |
+| Design | Class architecture and database design |
+| Phase 1 | Object-oriented class implementation |
+| Phase 2 | SQLite database integration |
+| Phase 3 | Final testing and portfolio preparation |
 
-## Console Menu
-
-The application provides the following options:
-
-```text
-========== DECKVAULT ==========
-1. View Card Collection
-2. Search for a Card
-3. Add a Card or Printing
-4. Update Inventory Quantity
-5. Remove a Card Printing
-6. View and Manage Decks
-7. Assign Cards to a Deck
-8. Unassign Cards from a Deck
-9. Generate Inventory Report
-10. Exit
-```
-
-Deck management includes listing, creating, viewing, updating, and deleting decks.
-
-## Example Inventory
-
-| Card | Set | Print # | Owned | Assigned | Available |
-|---|---|---|---:|---:|---:|
-| Sample Card Alpha | TST | 001 | 3 | 2 | 1 |
-| Sample Card Beta | TST | 002 | 1 | 0 | 1 |
-
-These records are demonstration data, not actual collection data.
+Previous development versions are preserved within the
+repository for reference.
 
 ## Testing and Validation
 
-### Week 3 — Completed
+Testing focuses on the following application behaviors:
 
-Manual testing verified:
+- Successful application compilation and execution.
+- Card creation, searching, modification, and removal.
+- Deck creation, modification, and removal.
+- Inventory quantity calculations.
+- Card assignment validation.
+- SQLite database creation.
+- Persistent storage and retrieval.
+- Database and foreign-key integrity.
 
-- Successful compilation and execution.
-- Card searches and printing management.
-- Inventory calculations.
-- Valid and invalid quantity updates.
-- Card assignments and unassignments.
-- Prevention of over-allocation.
-- Deck creation, modification, and deletion.
-- Duplicate printing prevention.
-- Protection against deleting assigned cards.
-- Inventory and deck reporting.
+The application has successfully compiled and executed.
+The saved demonstration database has also passed SQLite
+integrity and foreign-key checks.
 
-### Week 4 — Database Verification
+## Project Demonstration
 
-The Week 4 testing process includes:
+A video demonstration provides an overview of the
+application architecture, source code, inventory
+management features, and SQLite implementation.
 
-- Successful compilation with SQLite integration.
-- Automatic database creation.
-- Saving new cards and decks.
-- Loading saved records after restarting.
-- Updating persistent inventory quantities.
-- Saving deck assignments.
-- Preventing invalid inventory changes.
-- Deleting records and verifying persistent deletion.
-- Confirming that card, printing, and deck IDs remain consistent.
+[Watch the DeckVault Demonstration](INSERT_YOUTUBE_URL_HERE)
 
-Database initialization and repository compilation have succeeded. Full persistence and CRUD testing must be completed before the Week 4 milestone is considered finalized.
+## Future Development
 
-## Current Limitations
+Potential future enhancements include:
 
-- DeckVault currently uses a console interface rather than a graphical user interface.
-- Card information must be entered manually.
-- The application does not retrieve card information from an external Magic: The Gathering API.
-- The Week 4 repository uses full-state transactional saving rather than updating individual database rows for each operation.
-- The database is stored locally and does not synchronize automatically between computers.
+- Graphical user interface.
+- Scryfall API integration.
+- Automated card information retrieval.
+- Collection import and export.
+- Card pricing information.
+- Commander deck legality validation.
+- Additional reporting features.
+- Cloud synchronization.
 
-These limitations do not prevent the application from demonstrating the required course concepts.
+## Project Summary
 
-## Project Development
+DeckVault was developed to solve a practical problem
+experienced by Magic: The Gathering players who maintain
+multiple decks and large physical card collections.
 
-| Week | Development Phase | Status |
-|---|---|---|
-| Week 1 | Project Proposal | Completed |
-| Week 2 | Application and Database Design | Completed |
-| Week 3 | Object-Oriented Class Implementation | Completed |
-| Week 4 | SQLite Database Implementation | Implementation in progress |
-| Week 5 | Final Testing, Documentation, and Submission | Planned |
+The project progressed from an initial proposal through
+application design, object-oriented class implementation,
+database integration, and final portfolio preparation.
 
-## GitHub Releases
+The completed application brings together abstraction,
+inheritance, composition, polymorphism, constructors,
+access specifiers, relational database design, and
+persistent CRUD operations.
 
-**Week 3 — Class Implementation**
+One of the most valuable aspects of developing DeckVault
+was applying classroom programming concepts to an
+application that relates directly to one of my hobbies.
 
-Tag: `W3`
-
-https://github.com/adamsmithhisler/SDC320_FP_DeckVault/releases/tag/W3
-
-**Week 4 — Database Implementation**
-
-Planned tag: `Phase-2`
-
-Release to be published after successful testing and final commit.
-
-## Next Development Phase
-
-Week 5 will focus on final testing, reviewing instructor feedback, confirming requirement coverage, improving documentation, and preparing the completed DeckVault application for final submission.
+The project establishes a foundation that I can continue
+developing beyond its original academic requirements.
+Future improvements could transform DeckVault from a
+console-based collection manager into a more comprehensive
+collection and deck management platform.
 
 ---
 
-**Author:** Adam Smithhisler  
-**Course:** SDC320  
-**Institution:** ECPI University  
-**Repository:** https://github.com/adamsmithhisler/SDC320_FP_DeckVault  
-**Project:** DeckVault — MTG Collection Manager
+Developed by Adam Smithhisler.
